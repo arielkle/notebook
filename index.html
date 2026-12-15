@@ -39,7 +39,7 @@ main{flex:1;min-width:0;padding-block:1.5rem 3rem}
 .deck{background:var(--ink);padding:clamp(.5rem,1.5vw,1rem);border-radius:20px}
 .deck:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0}
 .deck:fullscreen .track{width:min(100%,(100vh - 8rem)*16/9);margin-inline:auto}
-.track{min-width:0;display:flex;direction:ltr;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:10px}
+.track{min-width:0;display:flex;direction:rtl;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:10px}
 .track img{flex:0 0 100%;min-width:0;width:100%;height:auto;aspect-ratio:16/9;scroll-snap-align:start;cursor:pointer}
 .bar{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;align-items:center;padding-top:.8rem;color:#fff}
 .bar button{font:700 1rem Assistant,sans-serif;background:#fff;color:var(--ink);border:0;border-radius:999px;padding:.45rem 1.1rem;cursor:pointer}
@@ -462,8 +462,8 @@ document.querySelectorAll('.deck').forEach(deck=>{
   const track=deck.querySelector('.track'),n=track.children.length,b=k=>deck.querySelector(`[data-b=${k}]`);
   let cur=0,t;
   const ui=()=>{b('count').textContent=`שקף ${cur+1} מתוך ${n}`;b('prev').disabled=cur===0;b('next').disabled=cur===n-1};
-  const go=(i,smooth=true)=>{cur=Math.max(0,Math.min(n-1,i));track.scrollTo({left:cur*track.clientWidth,behavior:smooth?'smooth':'auto'});ui()};
-  track.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{if(track.clientWidth){cur=Math.round(track.scrollLeft/track.clientWidth);ui()}},120)});
+  const go=(i,smooth=true)=>{cur=Math.max(0,Math.min(n-1,i));track.scrollTo({left:-cur*track.clientWidth,behavior:smooth?'smooth':'auto'});ui()};
+  track.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{if(track.clientWidth){cur=Math.round(Math.abs(track.scrollLeft)/track.clientWidth);ui()}},120)});
   b('prev').onclick=()=>go(cur-1);b('next').onclick=()=>go(cur+1);
   track.onclick=()=>go(cur===n-1?0:cur+1);
   b('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():deck.requestFullscreen?.().catch(()=>{})};
@@ -474,7 +474,7 @@ document.querySelectorAll('.deck').forEach(deck=>{
   decks.set(deck,{go,fit,step:d=>go(cur+d)});
   ui();
 });
-const shown=()=>decks.get(document.querySelector('.page:not([hidden]) .sec:not([hidden]) .deck'));
+const shown=()=>decks.get(document.querySelector('.page:not([hidden]) > .deck, .page:not([hidden]) .sec:not([hidden]) .deck'));
 document.querySelectorAll('.tabs').forEach(tb=>tb.querySelectorAll('button').forEach(b=>b.onclick=()=>{
   const ds=tb.parentElement.querySelectorAll('.sec');
   tb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));
