@@ -18,13 +18,14 @@ a{color:var(--violet)}
 .wrap{width:min(1100px,100% - 2rem);margin-inline:auto}
 header{background:var(--paper)}
 .brand{display:inline-block;font:400 1.7rem 'Gveret Levin',Assistant,cursive;color:var(--ink);text-decoration:none;padding:.6rem 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.homebtn{display:flex;gap:.4rem;align-items:center;font-weight:700;color:var(--violet);text-decoration:none;border:2px solid var(--violet);border-radius:999px;padding:.3rem .9rem}
+.homebtn[aria-current]{background:var(--violet);color:#fff}
 .menu{background:var(--violet)}
-.menu ul{list-style:none;display:flex;flex-wrap:wrap;gap:.3rem;padding-block:.5rem}
+.menu ul{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem;padding-block:.5rem}
 .menu a{display:block;font-size:.95rem;text-decoration:none;font-weight:700;color:#fff;padding:.4rem .65rem;border-radius:999px;border:2px solid #ffffff70}
 .menu a:hover{border-color:#fff}
 .menu a[aria-current]{background:#fff;border-color:#fff;color:var(--violet)}
-.menu .home{margin-inline-start:auto}
-.menu .home a{display:flex;gap:.45rem;align-items:center}
 .menu a:focus-visible{outline-color:#fff}
 main{flex:1;min-width:0;padding-block:1.5rem 3rem}
 .page[hidden]{display:none}
@@ -63,14 +64,14 @@ bdi{white-space:nowrap}
 </head>
 <body>
 <header>
-  <div class="wrap"><a class="brand" href="#home">Notebook למורים</a></div>
+  <div class="wrap top"><a class="brand" href="#home">Notebook למורים</a><a class="homebtn" href="#home" data-p="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z"/></svg>דף הבית</a></div>
   <nav class="menu" aria-label="תפריט ניווט"><ul class="wrap">
     <li><a href="#connect" data-p="connect">איך מתחברים</a></li>
     <li><a href="#new-notebook" data-p="new-notebook">איך יוצרים מחברת חדשה</a></li>
     <li><a href="#structure" data-p="structure">מה אנו רואים? מבנה הנוטבוק</a></li>
     <li><a href="#sources" data-p="sources">איך מעלים מקורות וסוגי מקורות</a></li>
     <li><a href="#presentation" data-p="presentation">איך מפיקים מצגת</a></li>
-    <li class="home"><a href="#home" data-p="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z"/></svg>דף הבית</a></li>
+    <li><a href="#infographic" data-p="infographic">איך מפיקים אינפוגרפיקה</a></li>
   </ul></nav>
 </header>
 
@@ -343,6 +344,114 @@ bdi{white-space:nowrap}
   </div>
   </div>
 </section>
+<section class="page" id="p-infographic" hidden>
+  <h1 style="margin-bottom:1.2rem">איך מפיקים אינפוגרפיקה</h1>
+  <div class="tabs" role="tablist" aria-label="חלקי המצגת">
+    <button role="tab" aria-selected="true" data-tab="0">יצירת האינפוגרפיקה</button><button role="tab" aria-selected="false" data-tab="1">אחרי שנוצרה</button><button role="tab" aria-selected="false" data-tab="2">עוד אפשרויות</button>
+  </div>
+  <div class="sec">
+  <div class="deck" role="tabpanel" aria-roledescription="מצגת" aria-label="יצירת האינפוגרפיקה">
+    <div class="track" tabindex="0">
+      <img src="img/info1.jpg" alt="שקף 1: Gemini Notebook, אריאל קלפנר">
+      <img src="img/info2.jpg" alt="שקף 2: איך מפיקים אינפוגרפיקה?" loading="lazy">
+      <img src="img/info3.jpg" alt="שקף 3: שלב 1: אחרי העלאת המקורות לנוטבוק, יוצרים מסמך שעל בסיסו תיווצר האינפוגרפיקה, למשל סיפור תיבת נח בשפה המתאימה לילדים בכיתה ג׳" loading="lazy">
+      <img src="img/info4.jpg" alt="שקף 4: שלב 2: יוצרים את המסמך בחלונית האמצעית באמצעות פרומפט בתיבת הפרומפט" loading="lazy">
+      <img src="img/info5.jpg" alt="שקף 5: שלב 3: אחרי שהמסמך נוצר לוחצים על שמירה בהערה, וההערה נשמרת כמקור בצד ימין" loading="lazy">
+      <img src="img/info6.jpg" alt="שקף 6: שלב 4: מסמנים את המקור שלפיו רוצים ליצור את האינפוגרפיקה" loading="lazy">
+      <img src="img/info7.jpg" alt="שקף 7: שלב 5: לוחצים בחלונית הסטודיו בצד שמאל על אינפוגרפיקה" loading="lazy">
+      <img src="img/info8.jpg" alt="שקף 8: שלב 6: בוחרים את השפה והכיוון של האינפוגרפיקה" loading="lazy">
+      <img src="img/info9.jpg" alt="שקף 9: שלב 7: בוחרים את סגנון האינפוגרפיקה" loading="lazy">
+      <img src="img/info10.jpg" alt="שקף 10: שלב 8: מציינים את רמת הפירוט ומחליטים אם לעדכן את המקורות" loading="lazy">
+      <img src="img/info11.jpg" alt="שקף 11: שלב 9: מתארים את האינפוגרפיקה ואת הסגנון העיצובי" loading="lazy">
+      <img src="img/info12.jpg" alt="שקף 12: שלב 10: לוחצים על יצירה וממתינים ליצירת האינפוגרפיקה" loading="lazy">
+    </div>
+    <div class="bar">
+      <button data-b="prev">הקודם</button>
+      <span class="count" data-b="count" aria-live="polite">שקף 1 מתוך 12</span>
+      <button data-b="next">הבא</button>
+      <button data-b="full">מסך מלא</button>
+    </div>
+  </div>
+  <div class="steps">
+    <h2>השלבים בקצרה</h2>
+    <ol>
+      <li><span>אחרי העלאת המקורות, יוצרים מסמך שעליו תתבסס האינפוגרפיקה, למשל סיפור תיבת נח בשפה המתאימה לילדים בכיתה ג׳.</span></li>
+      <li><span>כותבים פרומפט פשוט בתיבת הפרומפט, בחלונית האמצעית.</span></li>
+      <li><span>לוחצים על "שמירה בהערה". ההערה נשמרת כמקור בצד ימין.</span></li>
+      <li><span>מסמנים את המקור שלפיו רוצים ליצור את האינפוגרפיקה.</span></li>
+      <li><span>בחלונית הסטודיו, בצד שמאל, לוחצים על "אינפוגרפיקה".</span></li>
+      <li><span>בוחרים את השפה והכיוון.</span></li>
+      <li><span>בוחרים את סגנון האינפוגרפיקה.</span></li>
+      <li><span>מציינים את רמת הפירוט ומחליטים אם לעדכן את המקורות.</span></li>
+      <li><span>מתארים את האינפוגרפיקה ואת הסגנון העיצובי.</span></li>
+      <li><span>לוחצים על "יצירה" וממתינים.</span></li>
+    </ol>
+    <a class="btn" href="https://notebooklm.google.com" target="_blank" rel="noopener">פתיחת <bdi>NotebookLM</bdi></a>
+  </div>
+  </div>
+  <div class="sec" hidden>
+  <div class="deck" role="tabpanel" aria-roledescription="מצגת" aria-label="אחרי שנוצרה">
+    <div class="track" tabindex="0">
+      <img src="img/info13.jpg" alt="שקף 1: לאחר שהאינפוגרפיקה נוצרה" loading="lazy">
+      <img src="img/info14.jpg" alt="שקף 2: שלב 1: האינפוגרפיקה מופיעה בחלונית הסטודיו בצד שמאל, לוחצים עליה" loading="lazy">
+      <img src="img/info15.jpg" alt="שקף 3: סרגל האינפוגרפיקה: סגירה" loading="lazy">
+      <img src="img/info16.jpg" alt="שקף 4: סרגל האינפוגרפיקה: כיווץ והרחבת הצפייה" loading="lazy">
+      <img src="img/info17.jpg" alt="שקף 5: סרגל האינפוגרפיקה: פתיחה בכרטיסייה חדשה" loading="lazy">
+      <img src="img/info18.jpg" alt="שקף 6: סרגל האינפוגרפיקה: שיתוף" loading="lazy">
+      <img src="img/info19.jpg" alt="שקף 7: סרגל האינפוגרפיקה: בשלוש הנקודות אפשר להוריד או למחוק" loading="lazy">
+    </div>
+    <div class="bar">
+      <button data-b="prev">הקודם</button>
+      <span class="count" data-b="count" aria-live="polite">שקף 1 מתוך 7</span>
+      <button data-b="next">הבא</button>
+      <button data-b="full">מסך מלא</button>
+    </div>
+  </div>
+  <div class="steps">
+    <h2>מה עושים עם האינפוגרפיקה</h2>
+    <ol>
+      <li><span>האינפוגרפיקה מופיעה בחלונית הסטודיו בצד שמאל. לוחצים עליה.</span></li>
+      <li><span>בסרגל האינפוגרפיקה אפשר לסגור אותה.</span></li>
+      <li><span>לכווץ ולהרחיב את הצפייה בה.</span></li>
+      <li><span>לפתוח אותה בכרטיסייה חדשה.</span></li>
+      <li><span>לשתף אותה.</span></li>
+      <li><span>בשלוש הנקודות אפשר להוריד אותה או למחוק אותה.</span></li>
+    </ol>
+    <a class="btn" href="https://notebooklm.google.com" target="_blank" rel="noopener">פתיחת <bdi>NotebookLM</bdi></a>
+  </div>
+  </div>
+  <div class="sec" hidden>
+  <div class="deck" role="tabpanel" aria-roledescription="מצגת" aria-label="עוד אפשרויות">
+    <div class="track" tabindex="0">
+      <img src="img/info20.jpg" alt="שקף 1: מה אפשר לעשות עם האינפוגרפיקה" loading="lazy">
+      <img src="img/info21.jpg" alt="שקף 2: שלב 1: בחלונית הסטודיו לוחצים על שלוש הנקודות ליד האינפוגרפיקה" loading="lazy">
+      <img src="img/info22.jpg" alt="שקף 3: בתפריט: שיתוף ושינוי שם" loading="lazy">
+      <img src="img/info23.jpg" alt="שקף 4: בתפריט: הורדה כתמונה" loading="lazy">
+      <img src="img/info24.jpg" alt="שקף 5: בתפריט: צפייה בפרומפט ובמקורות" loading="lazy">
+      <img src="img/info25.jpg" alt="שקף 6: בתפריט: פתיחה בכרטיסייה חדשה" loading="lazy">
+      <img src="img/info26.jpg" alt="שקף 7: בתפריט: מחיקה" loading="lazy">
+    </div>
+    <div class="bar">
+      <button data-b="prev">הקודם</button>
+      <span class="count" data-b="count" aria-live="polite">שקף 1 מתוך 7</span>
+      <button data-b="next">הבא</button>
+      <button data-b="full">מסך מלא</button>
+    </div>
+  </div>
+  <div class="steps">
+    <h2>אפשרויות בתפריט</h2>
+    <ol>
+      <li><span>בחלונית הסטודיו, בצד האינפוגרפיקה, לוחצים על שלוש הנקודות.</span></li>
+      <li><span>בתפריט אפשר לשתף את האינפוגרפיקה ולשנות את שמה.</span></li>
+      <li><span>להוריד אותה כתמונה.</span></li>
+      <li><span>לצפות בפרומפט שלה ובמקורות שלה.</span></li>
+      <li><span>לפתוח אותה בכרטיסייה חדשה.</span></li>
+      <li><span>למחוק אותה.</span></li>
+    </ol>
+    <a class="btn" href="https://notebooklm.google.com" target="_blank" rel="noopener">פתיחת <bdi>NotebookLM</bdi></a>
+  </div>
+  </div>
+</section>
 </main>
 
 <footer><div class="wrap foot"><img src="img/ariel.png" width="400" height="404" alt="אריאל קלפנר"><span>כל הזכויות שמורות לאריאל קלפנר מומחה לשילוב בינה מלאכותית בהוראה, למידה והערכה - <bdi dir="ltr">050-9540538</bdi></span></div></footer>
@@ -376,7 +485,7 @@ addEventListener('keydown',e=>{const d=shown();if(!d)return;
   if(e.key==='ArrowRight'){e.preventDefault();d.step(-1)}});
 function route(){const h=location.hash.slice(1),p=document.getElementById('p-'+h)?h:'home';
   document.querySelectorAll('.page').forEach(s=>s.hidden=s.id!=='p-'+p);
-  document.querySelectorAll('nav a').forEach(a=>a.dataset.p===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.querySelectorAll('nav a,.homebtn').forEach(a=>a.dataset.p===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   scrollTo(0,0);shown()?.fit()}
 addEventListener('hashchange',route);route();
 </script>
