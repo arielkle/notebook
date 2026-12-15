@@ -48,7 +48,7 @@ main{flex:1;min-width:0;padding-block:1.5rem 3rem}
 .tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
 .tabs button{font:700 1.05rem Assistant,sans-serif;background:var(--paper);color:var(--violet);border:2px solid var(--violet);border-radius:999px;padding:.45rem 1.2rem;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--violet);color:#fff}
-.deck[hidden]{display:none}
+.sec[hidden]{display:none}
 .types{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.6rem;margin-block:1rem}
 .steps .types li{display:block;margin:0;text-align:center}
 .steps .types li::before{content:none}
@@ -203,6 +203,7 @@ bdi{white-space:nowrap}
     <button role="tab" aria-selected="false" data-tab="2">עריכת המצגת</button>
     <button role="tab" aria-selected="false" data-tab="3">עוד אפשרויות</button>
   </div>
+  <div class="sec">
   <div class="deck" role="tabpanel" aria-roledescription="מצגת" aria-label="יצירת המצגת">
     <div class="track" tabindex="0">
       <img src="img/pres1.jpg" alt="שקף 1: Gemini Notebook, אריאל קלפנר">
@@ -226,7 +227,26 @@ bdi{white-space:nowrap}
       <button data-b="full">מסך מלא</button>
     </div>
   </div>
-  <div class="deck" hidden role="tabpanel" aria-roledescription="מצגת" aria-label="אחרי שהמצגת נוצרה">
+  <div class="steps">
+    <h2>השלבים בקצרה</h2>
+    <ol>
+      <li><span>אחרי העלאת המקורות, יוצרים מסמך שעליו תתבסס המצגת, למשל סיפור תיבת נח בשפה המתאימה לילדים בכיתה ג׳.</span></li>
+      <li><span>כותבים פרומפט פשוט בתיבת הפרומפט, בחלונית האמצעית.</span></li>
+      <li><span>לוחצים על "שמירה בהערה". ההערה נשמרת כמקור בצד ימין.</span></li>
+      <li><span>מסמנים את המקור שלפיו רוצים ליצור את המצגת.</span></li>
+      <li><span>בחלונית הסטודיו, בצד שמאל, לוחצים על "מצגת".</span></li>
+      <li><span>בוחרים את פורמט המצגת.</span></li>
+      <li><span>בוחרים את השפה והאורך.</span></li>
+      <li><span>בודקים אם רוצים להוסיף או להחסיר מקורות.</span></li>
+      <li><span>מתארים את המצגת ואת הסגנון העיצובי.</span></li>
+      <li><span>מפעילים את האפשרות של ראשי פרקים, אם רוצים.</span></li>
+      <li><span>לוחצים על "יצירה" וממתינים.</span></li>
+    </ol>
+    <a class="btn" href="https://notebooklm.google.com" target="_blank" rel="noopener">פתיחת <bdi>NotebookLM</bdi></a>
+  </div>
+  </div>
+  <div class="sec" hidden>
+  <div class="deck" role="tabpanel" aria-roledescription="מצגת" aria-label="אחרי שהמצגת נוצרה">
     <div class="track" tabindex="0">
       <img src="img/pres14.jpg" alt="שקף 1: לאחר שהמצגת נוצרה" loading="lazy">
       <img src="img/pres15.jpg" alt="שקף 2: שלב 1: המצגת מופיעה בחלונית הסטודיו בצד שמאל, לוחצים עליה" loading="lazy">
@@ -244,7 +264,22 @@ bdi{white-space:nowrap}
       <button data-b="full">מסך מלא</button>
     </div>
   </div>
-  <div class="deck" hidden role="tabpanel" aria-roledescription="מצגת" aria-label="עריכת המצגת">
+  <div class="steps">
+    <h2>מה עושים עם המצגת</h2>
+    <ol>
+      <li><span>המצגת מופיעה בחלונית הסטודיו בצד שמאל. לוחצים עליה.</span></li>
+      <li><span>בסרגל המצגת אפשר לסגור אותה.</span></li>
+      <li><span>להרחיב את הצפייה בה.</span></li>
+      <li><span>לפתוח אותה בכרטיסייה חדשה.</span></li>
+      <li><span>לשתף אותה.</span></li>
+      <li><span>להפעיל אותה במצב תצוגת מצגת.</span></li>
+      <li><span>לערוך אותה.</span></li>
+    </ol>
+    <a class="btn" href="https://notebooklm.google.com" target="_blank" rel="noopener">פתיחת <bdi>NotebookLM</bdi></a>
+  </div>
+  </div>
+  <div class="sec" hidden>
+  <div class="deck" role="tabpanel" aria-roledescription="מצגת" aria-label="עריכת המצגת">
     <div class="track" tabindex="0">
       <img src="img/pres22.jpg" alt="שקף 1: איך עורכים מצגת?" loading="lazy">
       <img src="img/pres23.jpg" alt="שקף 2: שלב 1: לוחצים על כפתור העריכה" loading="lazy">
@@ -259,7 +294,19 @@ bdi{white-space:nowrap}
       <button data-b="full">מסך מלא</button>
     </div>
   </div>
-  <div class="deck" hidden role="tabpanel" aria-roledescription="מצגת" aria-label="עוד אפשרויות">
+  <div class="steps">
+    <h2>איך עורכים</h2>
+    <ol>
+      <li><span>לוחצים על כפתור העריכה.</span></li>
+      <li><span>בוחרים את השקף שרוצים לערוך או לתקן.</span></li>
+      <li><span>כותבים את התיקון הרצוי.</span></li>
+      <li><span>לוחצים על "יצירת מצגת מתוקנת".</span></li>
+    </ol>
+    <a class="btn" href="https://notebooklm.google.com" target="_blank" rel="noopener">פתיחת <bdi>NotebookLM</bdi></a>
+  </div>
+  </div>
+  <div class="sec" hidden>
+  <div class="deck" role="tabpanel" aria-roledescription="מצגת" aria-label="עוד אפשרויות">
     <div class="track" tabindex="0">
       <img src="img/pres27.jpg" alt="שקף 1: מה אפשר לעשות עם המצגת" loading="lazy">
       <img src="img/pres28.jpg" alt="שקף 2: שלב 1: בחלונית הסטודיו לוחצים על שלוש הנקודות ליד המצגת" loading="lazy">
@@ -278,6 +325,22 @@ bdi{white-space:nowrap}
       <button data-b="next">הבא</button>
       <button data-b="full">מסך מלא</button>
     </div>
+  </div>
+  <div class="steps">
+    <h2>אפשרויות בתפריט</h2>
+    <ol>
+      <li><span>בחלונית הסטודיו, בצד המצגת, לוחצים על שלוש הנקודות.</span></li>
+      <li><span>בתפריט אפשר לשתף את המצגת ולשנות את שמה.</span></li>
+      <li><span>להוריד אותה כמסמך PDF.</span></li>
+      <li><span>להוריד אותה כקובץ PowerPoint.</span></li>
+      <li><span>לצפות בה בתצוגת מצגת.</span></li>
+      <li><span>לערוך אותה.</span></li>
+      <li><span>לצפות בפרומפט שלה ובמקורות שלה.</span></li>
+      <li><span>לפתוח אותה בכרטיסייה חדשה.</span></li>
+      <li><span>למחוק אותה.</span></li>
+    </ol>
+    <a class="btn" href="https://notebooklm.google.com" target="_blank" rel="noopener">פתיחת <bdi>NotebookLM</bdi></a>
+  </div>
   </div>
 </section>
 </main>
@@ -302,9 +365,9 @@ document.querySelectorAll('.deck').forEach(deck=>{
   decks.set(deck,{go,fit,step:d=>go(cur+d)});
   ui();
 });
-const shown=()=>decks.get(document.querySelector('.page:not([hidden]) .deck:not([hidden])'));
+const shown=()=>decks.get(document.querySelector('.page:not([hidden]) .sec:not([hidden]) .deck'));
 document.querySelectorAll('.tabs').forEach(tb=>tb.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-  const ds=tb.parentElement.querySelectorAll('.deck');
+  const ds=tb.parentElement.querySelectorAll('.sec');
   tb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));
   ds.forEach((d,i)=>d.hidden=i!=b.dataset.tab);
   shown()?.fit()}));
