@@ -19,8 +19,8 @@ a{color:var(--violet)}
 header{background:var(--paper)}
 .brand{display:inline-block;font:400 1.7rem 'Gveret Levin',Assistant,cursive;color:var(--ink);text-decoration:none;padding:.6rem 0}
 .menu{background:var(--violet)}
-.menu ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;padding-block:.5rem}
-.menu a{display:block;font-size:1rem;text-decoration:none;font-weight:700;color:#fff;padding:.4rem .8rem;border-radius:999px;border:2px solid #ffffff70}
+.menu ul{list-style:none;display:flex;flex-wrap:wrap;gap:.3rem;padding-block:.5rem}
+.menu a{display:block;font-size:.95rem;text-decoration:none;font-weight:700;color:#fff;padding:.4rem .65rem;border-radius:999px;border:2px solid #ffffff70}
 .menu a:hover{border-color:#fff}
 .menu a[aria-current]{background:#fff;border-color:#fff;color:var(--violet)}
 .menu .home{margin-inline-start:auto}
@@ -45,6 +45,10 @@ main{flex:1;min-width:0;padding-block:1.5rem 3rem}
 .bar button:disabled{opacity:.4;cursor:default}
 .count{min-width:8ch;text-align:center}
 .steps{margin-top:2.5rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.tabs button{font:700 1.05rem Assistant,sans-serif;background:var(--paper);color:var(--violet);border:2px solid var(--violet);border-radius:999px;padding:.45rem 1.2rem;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--violet);color:#fff}
+.deck[hidden]{display:none}
 .types{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.6rem;margin-block:1rem}
 .steps .types li{display:block;margin:0;text-align:center}
 .steps .types li::before{content:none}
@@ -65,6 +69,7 @@ bdi{white-space:nowrap}
     <li><a href="#new-notebook" data-p="new-notebook">איך יוצרים מחברת חדשה</a></li>
     <li><a href="#structure" data-p="structure">מה אנו רואים? מבנה הנוטבוק</a></li>
     <li><a href="#sources" data-p="sources">איך מעלים מקורות וסוגי מקורות</a></li>
+    <li><a href="#presentation" data-p="presentation">איך מפיקים מצגת</a></li>
     <li class="home"><a href="#home" data-p="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z"/></svg>דף הבית</a></li>
   </ul></nav>
 </header>
@@ -190,6 +195,91 @@ bdi{white-space:nowrap}
     <a class="btn" href="https://notebooklm.google.com" target="_blank" rel="noopener">פתיחת <bdi>NotebookLM</bdi></a>
   </div>
 </section>
+<section class="page" id="p-presentation" hidden>
+  <h1 style="margin-bottom:1.2rem">איך מפיקים מצגת</h1>
+  <div class="tabs" role="tablist" aria-label="חלקי המצגת">
+    <button role="tab" aria-selected="true" data-tab="0">יצירת המצגת</button>
+    <button role="tab" aria-selected="false" data-tab="1">אחרי שהמצגת נוצרה</button>
+    <button role="tab" aria-selected="false" data-tab="2">עריכת המצגת</button>
+    <button role="tab" aria-selected="false" data-tab="3">עוד אפשרויות</button>
+  </div>
+  <div class="deck" role="tabpanel" aria-roledescription="מצגת" aria-label="יצירת המצגת">
+    <div class="track" tabindex="0">
+      <img src="img/pres1.jpg" alt="שקף 1: Gemini Notebook, אריאל קלפנר">
+      <img src="img/pres2.jpg" alt="שקף 2: איך מפיקים מצגת?" loading="lazy">
+      <img src="img/pres3.jpg" alt="שקף 3: שלב 1: אחרי העלאת המקורות לנוטבוק, יוצרים מסמך שעל בסיסו תיווצר המצגת, למשל סיפור תיבת נח בשפה המתאימה לילדים בכיתה ג׳" loading="lazy">
+      <img src="img/pres4.jpg" alt="שקף 4: שלב 2: יוצרים את המסמך בחלונית האמצעית באמצעות פרומפט בתיבת הפרומפט" loading="lazy">
+      <img src="img/pres5.jpg" alt="שקף 5: שלב 3: אחרי שהמסמך נוצר לוחצים על שמירה בהערה, וההערה נשמרת כמקור בצד ימין" loading="lazy">
+      <img src="img/pres6.jpg" alt="שקף 6: שלב 4: מסמנים את המקור שלפיו רוצים ליצור את המצגת" loading="lazy">
+      <img src="img/pres7.jpg" alt="שקף 7: שלב 5: לוחצים בחלונית הסטודיו בצד שמאל על מצגת" loading="lazy">
+      <img src="img/pres8.jpg" alt="שקף 8: שלב 6: בוחרים את פורמט המצגת" loading="lazy">
+      <img src="img/pres9.jpg" alt="שקף 9: שלב 7: בוחרים את השפה והאורך" loading="lazy">
+      <img src="img/pres10.jpg" alt="שקף 10: שלב 8: בודקים אם רוצים להוסיף או להחסיר מקורות" loading="lazy">
+      <img src="img/pres11.jpg" alt="שקף 11: שלב 9: מתארים את המצגת ואת הסגנון העיצובי" loading="lazy">
+      <img src="img/pres12.jpg" alt="שקף 12: שלב 10: מפעילים את האפשרות של ראשי פרקים אם רוצים" loading="lazy">
+      <img src="img/pres13.jpg" alt="שקף 13: שלב 11: לוחצים על יצירה וממתינים ליצירת המצגת" loading="lazy">
+    </div>
+    <div class="bar">
+      <button data-b="prev">הקודם</button>
+      <span class="count" data-b="count" aria-live="polite">שקף 1 מתוך 13</span>
+      <button data-b="next">הבא</button>
+      <button data-b="full">מסך מלא</button>
+    </div>
+  </div>
+  <div class="deck" hidden role="tabpanel" aria-roledescription="מצגת" aria-label="אחרי שהמצגת נוצרה">
+    <div class="track" tabindex="0">
+      <img src="img/pres14.jpg" alt="שקף 1: לאחר שהמצגת נוצרה" loading="lazy">
+      <img src="img/pres15.jpg" alt="שקף 2: שלב 1: המצגת מופיעה בחלונית הסטודיו בצד שמאל, לוחצים עליה" loading="lazy">
+      <img src="img/pres16.jpg" alt="שקף 3: סרגל המצגת: סגירה" loading="lazy">
+      <img src="img/pres17.jpg" alt="שקף 4: סרגל המצגת: הרחבת התצוגה" loading="lazy">
+      <img src="img/pres18.jpg" alt="שקף 5: סרגל המצגת: פתיחה בכרטיסייה חדשה" loading="lazy">
+      <img src="img/pres19.jpg" alt="שקף 6: סרגל המצגת: שיתוף" loading="lazy">
+      <img src="img/pres20.jpg" alt="שקף 7: סרגל המצגת: הפעלה במצב תצוגת מצגת" loading="lazy">
+      <img src="img/pres21.jpg" alt="שקף 8: סרגל המצגת: עריכה" loading="lazy">
+    </div>
+    <div class="bar">
+      <button data-b="prev">הקודם</button>
+      <span class="count" data-b="count" aria-live="polite">שקף 1 מתוך 8</span>
+      <button data-b="next">הבא</button>
+      <button data-b="full">מסך מלא</button>
+    </div>
+  </div>
+  <div class="deck" hidden role="tabpanel" aria-roledescription="מצגת" aria-label="עריכת המצגת">
+    <div class="track" tabindex="0">
+      <img src="img/pres22.jpg" alt="שקף 1: איך עורכים מצגת?" loading="lazy">
+      <img src="img/pres23.jpg" alt="שקף 2: שלב 1: לוחצים על כפתור העריכה" loading="lazy">
+      <img src="img/pres24.jpg" alt="שקף 3: שלב 2: בוחרים את השקף שרוצים לערוך או לתקן" loading="lazy">
+      <img src="img/pres25.jpg" alt="שקף 4: שלב 3: כותבים את התיקון הרצוי" loading="lazy">
+      <img src="img/pres26.jpg" alt="שקף 5: שלב 4: לוחצים על יצירת מצגת מתוקנת" loading="lazy">
+    </div>
+    <div class="bar">
+      <button data-b="prev">הקודם</button>
+      <span class="count" data-b="count" aria-live="polite">שקף 1 מתוך 5</span>
+      <button data-b="next">הבא</button>
+      <button data-b="full">מסך מלא</button>
+    </div>
+  </div>
+  <div class="deck" hidden role="tabpanel" aria-roledescription="מצגת" aria-label="עוד אפשרויות">
+    <div class="track" tabindex="0">
+      <img src="img/pres27.jpg" alt="שקף 1: מה אפשר לעשות עם המצגת" loading="lazy">
+      <img src="img/pres28.jpg" alt="שקף 2: שלב 1: בחלונית הסטודיו לוחצים על שלוש הנקודות ליד המצגת" loading="lazy">
+      <img src="img/pres29.jpg" alt="שקף 3: בתפריט: שיתוף ושינוי שם" loading="lazy">
+      <img src="img/pres30.jpg" alt="שקף 4: בתפריט: הורדה כמסמך PDF" loading="lazy">
+      <img src="img/pres31.jpg" alt="שקף 5: בתפריט: הורדה כקובץ PowerPoint" loading="lazy">
+      <img src="img/pres32.jpg" alt="שקף 6: בתפריט: צפייה בתצוגת מצגת" loading="lazy">
+      <img src="img/pres33.jpg" alt="שקף 7: בתפריט: עריכה" loading="lazy">
+      <img src="img/pres34.jpg" alt="שקף 8: בתפריט: צפייה בפרומפט ובמקורות" loading="lazy">
+      <img src="img/pres35.jpg" alt="שקף 9: בתפריט: פתיחה בכרטיסייה חדשה" loading="lazy">
+      <img src="img/pres36.jpg" alt="שקף 10: בתפריט: מחיקה" loading="lazy">
+    </div>
+    <div class="bar">
+      <button data-b="prev">הקודם</button>
+      <span class="count" data-b="count" aria-live="polite">שקף 1 מתוך 10</span>
+      <button data-b="next">הבא</button>
+      <button data-b="full">מסך מלא</button>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer><div class="wrap foot"><img src="img/ariel.png" width="400" height="404" alt="אריאל קלפנר"><span>כל הזכויות שמורות לאריאל קלפנר מומחה לשילוב בינה מלאכותית בהוראה, למידה והערכה - <bdi dir="ltr">050-9540538</bdi></span></div></footer>
@@ -209,10 +299,15 @@ document.querySelectorAll('.deck').forEach(deck=>{
   const fit=()=>go(cur,false);
   document.addEventListener('fullscreenchange',()=>{b('full').textContent=document.fullscreenElement?'יציאה ממסך מלא':'מסך מלא';setTimeout(fit,100)});
   addEventListener('resize',fit);
-  decks.set(deck.closest('.page'),{go,fit,step:d=>go(cur+d)});
+  decks.set(deck,{go,fit,step:d=>go(cur+d)});
   ui();
 });
-const shown=()=>decks.get(document.querySelector('.page:not([hidden])'));
+const shown=()=>decks.get(document.querySelector('.page:not([hidden]) .deck:not([hidden])'));
+document.querySelectorAll('.tabs').forEach(tb=>tb.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const ds=tb.parentElement.querySelectorAll('.deck');
+  tb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  ds.forEach((d,i)=>d.hidden=i!=b.dataset.tab);
+  shown()?.fit()}));
 addEventListener('keydown',e=>{const d=shown();if(!d)return;
   if(e.key==='ArrowLeft'){e.preventDefault();d.step(1)}
   if(e.key==='ArrowRight'){e.preventDefault();d.step(-1)}});
